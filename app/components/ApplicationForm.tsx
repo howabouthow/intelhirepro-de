@@ -16,7 +16,6 @@ const COUNTRIES = [
   { iso: "de", name: "Germany", dial: "+49", flag: "🇩🇪" },
   { iso: "pl", name: "Poland", dial: "+48", flag: "🇵🇱" },
   { iso: "in", name: "India", dial: "+91", flag: "🇮🇳" },
-  { iso: "eg", name: "Egypt", dial: "+20", flag: "🇪🇬" }
   { iso: "tr", name: "Turkey", dial: "+90", flag: "🇹🇷" },
   { iso: "sy", name: "Syria", dial: "+963", flag: "🇸🇾" },
   { iso: "us", name: "USA/Canada", dial: "+1", flag: "🇺🇸" },
