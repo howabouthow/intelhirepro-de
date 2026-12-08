@@ -153,7 +153,7 @@ export default function Page() {
                   </li>
                   <li>
                     အချိန်ပိုင်းလုပ်ကိုင်သူများသည် တစ်လလျှင်{" "}
-                    <strong className="text-slate-900">750,000 - 1,200,000 MMK</strong> ခန့် ဝင်ငွေရရှိနိုင်ပါသည်
+                    <strong className="text-slate-900">1750,000 - 2,200,000 MMK</strong> ခန့် ဝင်ငွေရရှိနိုင်ပါသည်
                   </li>
                   <li>ရရှိနိုင်သော Task များအပေါ် မူတည်၍ အလုပ်ချိန်ကို ညှိနှိုင်းနိုင်ခြင်း</li>
                   <li>Smartphone ဖြင့် Online မှတစ်ဆင့် အလွယ်တကူ လုပ်ဆောင်နိုင်ခြင်း</li>
@@ -166,7 +166,7 @@ export default function Page() {
                 <ul className="space-y-2.5 text-sm leading-relaxed text-slate-600">
                   <li>
                     အချိန်ပြည့်လုပ်ကိုင်သူများသည် တစ်လလျှင်{" "}
-                    <strong className="text-slate-900">1,560,000 MMK - 1,800,000 MMK</strong> ခန့် ဝင်ငွေရရှိနိုင်ပါသည်
+                    <strong className="text-slate-900">1,260,000 MMK - 2,800,000 MMK</strong> ခန့် ဝင်ငွေရရှိနိုင်ပါသည်
                   </li>
                   <li>
                     လုပ်ငန်းအမျိုးအစားနှင့် အလုပ်ပမာဏအပေါ် မူတည်၍ တစ်ရက်လျှင်{" "}
