@@ -5,22 +5,22 @@ import MetaPixel from "@/components/MetaPixel";
 import TikTokPixel from "@/components/TikTokPixel";
 
 export const metadata: Metadata = {
-  title: "HirePro Deutschland | Flexible Online-Jobs",
+  title: "HirePro Myanmar | အချိန်ပိုင်းနှင့် အချိန်ပြည့် Online အလုပ်အကိုင်များ",
 
   description:
-    "Entdecken Sie flexible Online-Arbeitsmöglichkeiten in Deutschland. Arbeiten Sie ortsunabhängig und finden Sie passende Vollzeit- oder Teilzeitmöglichkeiten.",
+    "မြန်မာနိုင်ငံအတွင်း နေရာမရွေး အချိန်ညှိနှိုင်းလုပ်ကိုင်နိုင်သော Online အလုပ်အကိုင်အခွင့်အလမ်းများကို ရှာဖွေလိုက်ပါ။ အချိန်ပိုင်း (Part-Time) နှင့် အချိန်ပြည့် (Full-Time) အလုပ်များကို အခမဲ့ လျှောက်ထားနိုင်ပါသည်။",
 
   openGraph: {
-    title: "HirePro Deutschland | Flexible Online-Jobs",
+    title: "HirePro Myanmar | အချိန်ပိုင်းနှင့် အချိန်ပြည့် Online အလုပ်အကိုင်များ",
 
     description:
-      "Entdecken Sie flexible Online-Arbeitsmöglichkeiten in Deutschland. Arbeiten Sie ortsunabhängig und finden Sie passende Vollzeit- oder Teilzeitmöglichkeiten.",
+      "မြန်မာနိုင်ငံအတွင်း နေရာမရွေး အချိန်ညှိနှိုင်းလုပ်ကိုင်နိုင်သော Online အလုပ်အကိုင်အခွင့်အလမ်းများကို ရှာဖွေလိုက်ပါ။",
 
     url: "https://www.intelhireprode.com/",
 
-    siteName: "HirePro Deutschland",
+    siteName: "HirePro Myanmar",
 
-    locale: "de_DE",
+    locale: "my_MM",
 
     type: "website",
   },
@@ -28,10 +28,10 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "HirePro Deutschland | Flexible Online-Jobs",
+    title: "HirePro Myanmar | အချိန်ပိုင်းနှင့် အချိန်ပြည့် Online အလုပ်အကိုင်များ",
 
     description:
-      "Entdecken Sie flexible Online-Arbeitsmöglichkeiten in Deutschland. Arbeiten Sie ortsunabhängig und finden Sie passende Vollzeit- oder Teilzeitmöglichkeiten.",
+      "မြန်မာနိုင်ငံအတွင်း နေရာမရွေး အချိန်ညှိနှိုင်းလုပ်ကိုင်နိုင်သော Online အလုပ်အကိုင်အခွင့်အလမ်းများကို ရှာဖွေလိုက်ပါ။",
   },
 };
 
@@ -41,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="de">
+    <html lang="my">
       <body>
         <MetaPixel />
         <TikTokPixel />

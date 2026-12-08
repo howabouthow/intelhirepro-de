@@ -9,28 +9,29 @@ const BOT_USERNAME =
   process.env.NEXT_PUBLIC_BOT_USERNAME || "assigningjob_bot";
 
 const COUNTRIES = [
-  { iso: "de", name: "Deutschland", dial: "+49", flag: "🇩🇪" },
-  { iso: "pl", name: "Polen", dial: "+48", flag: "🇵🇱" },
-  { iso: "in", name: "Indien", dial: "+91", flag: "🇮🇳" },
-  { iso: "tr", name: "Türkei", dial: "+90", flag: "🇹🇷" },
-  { iso: "sy", name: "Syrien", dial: "+963", flag: "🇸🇾" },
-  { iso: "us", name: "USA/Kanada", dial: "+1", flag: "🇺🇸" },
-  { iso: "my", name: "Malaysia", dial: "+60", flag: "🇲🇾" },
-  { iso: "id", name: "Indonesien", dial: "+62", flag: "🇮🇩" },
-  { iso: "ph", name: "Philippinen", dial: "+63", flag: "🇵🇭" },
-  { iso: "vn", name: "Vietnam", dial: "+84", flag: "🇻🇳" },
-  { iso: "th", name: "Thailand", dial: "+66", flag: "🇹🇭" },
   { iso: "mm", name: "Myanmar", dial: "+95", flag: "🇲🇲" },
-  { iso: "bd", name: "Bangladesch", dial: "+880", flag: "🇧🇩" },
+  { iso: "th", name: "Thailand", dial: "+66", flag: "🇹🇭" },
+  { iso: "sg", name: "Singapore", dial: "+65", flag: "🇸🇬" },
+  { iso: "my", name: "Malaysia", dial: "+60", flag: "🇲🇾" },
+  { iso: "de", name: "Germany", dial: "+49", flag: "🇩🇪" },
+  { iso: "pl", name: "Poland", dial: "+48", flag: "🇵🇱" },
+  { iso: "in", name: "India", dial: "+91", flag: "🇮🇳" },
+  { iso: "eg", name: "Egypt", dial: "+20", flag: "🇪🇬" }
+  { iso: "tr", name: "Turkey", dial: "+90", flag: "🇹🇷" },
+  { iso: "sy", name: "Syria", dial: "+963", flag: "🇸🇾" },
+  { iso: "us", name: "USA/Canada", dial: "+1", flag: "🇺🇸" },
+  { iso: "id", name: "Indonesia", dial: "+62", flag: "🇮🇩" },
+  { iso: "ph", name: "Philippines", dial: "+63", flag: "🇵🇭" },
+  { iso: "vn", name: "Vietnam", dial: "+84", flag: "🇻🇳" },
+  { iso: "bd", name: "Bangladesh", dial: "+880", flag: "🇧🇩" },
   { iso: "pk", name: "Pakistan", dial: "+92", flag: "🇵🇰" },
   { iso: "np", name: "Nepal", dial: "+977", flag: "🇳🇵" },
   { iso: "lk", name: "Sri Lanka", dial: "+94", flag: "🇱🇰" },
-  { iso: "au", name: "Australien", dial: "+61", flag: "🇦🇺" },
-  { iso: "za", name: "Südafrika", dial: "+27", flag: "🇿🇦" },
-  { iso: "fr", name: "Frankreich", dial: "+33", flag: "🇫🇷" },
-  { iso: "gb", name: "Großbritannien", dial: "+44", flag: "🇬🇧" },
-  { iso: "ae", name: "Vereinigte Arabische Emirate", dial: "+971", flag: "🇦🇪" },
-  { iso: "sg", name: "Singapur", dial: "+65", flag: "🇸🇬" },
+  { iso: "au", name: "Australia", dial: "+61", flag: "🇦🇺" },
+  { iso: "za", name: "South Africa", dial: "+27", flag: "🇿🇦" },
+  { iso: "fr", name: "France", dial: "+33", flag: "🇫🇷" },
+  { iso: "gb", name: "United Kingdom", dial: "+44", flag: "🇬🇧" },
+  { iso: "ae", name: "UAE", dial: "+971", flag: "🇦🇪" },
 ];
 
 const isMobile = () =>
@@ -136,18 +137,18 @@ export default function ApplicationForm() {
     const ageNum = Number(age || "0");
 
     if (!name.trim()) {
-      return setError("Bitte geben Sie Ihren Namen ein.");
+      return setError("ကျေးဇူးပြု၍ သင့်အမည်ကို ထည့်သွင်းပါ။");
     }
 
     if (!phoneE164) {
       return setError(
-        "Bitte geben Sie die Telefonnummer ein, die Sie bei Telegram verwenden."
+        "ကျေးဇူးပြု၍ Telegram ဖွင့်ထားသော ဖုန်းနံပါတ်ကို မှန်ကန်စွာ ထည့်သွင်းပါ။"
       );
     }
 
     if (!ageNum || ageNum < 23 || ageNum > 99) {
       return setError(
-        "Bitte geben Sie ein gültiges Alter zwischen 23 und 99 Jahren ein."
+        "ကျေးဇူးပြု၍ အသက် ၂၃ နှစ်မှ ၉၉ နှစ်အတွင်း မှန်ကန်စွာ ထည့်သွင်းပါ။"
       );
     }
 
@@ -180,12 +181,10 @@ export default function ApplicationForm() {
 
       if (!response.ok || !data?.ok) {
         throw new Error(
-          data?.error || "Die Bewerbung konnte nicht gespeichert werden."
+          data?.error || "လျှောက်လွှာပေးပို့မှု မအောင်မြင်ပါ။ ထပ်မံကြိုးစားကြည့်ပါ။"
         );
       }
 
-      // Meta conversion events are intentionally NOT fired here.
-      // TikTok records the successful application submission at this stage.
       try {
         ttqTrack("SubmitApplication", {
           action: "application_saved",
@@ -194,8 +193,6 @@ export default function ApplicationForm() {
         // The application flow must continue even if TikTok tracking is unavailable.
       }
 
-      // Meta Lead / CompleteRegistration and TikTok Lead / CompleteRegistration
-      // fire only after the applicant confirms they want to continue in Telegram.
       setSubmittedIsNew(data.isNew === true);
       setSubmittedLeadId(typeof data.id === "number" ? data.id : null);
       setSubmittedPhoneE164(data.phone_e164 || phoneE164);
@@ -204,7 +201,7 @@ export default function ApplicationForm() {
     } catch {
       setSaving(false);
       setError(
-        "Die Bewerbung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+        "လျှောက်လွှာပေးပို့မှု မအောင်မြင်ပါ။ အင်တာနက်လိုင်းစစ်ဆေးပြီး ထပ်မံကြိုးစားကြည့်ပါ။"
       );
     }
   };
@@ -289,17 +286,15 @@ export default function ApplicationForm() {
     <form id="apply" onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl scroll-mt-20">
       <div className="rounded-2xl border border-[#3c434b] bg-[var(--surface)] p-4 shadow-2xl shadow-black/20 sm:p-6">
         <div className="mb-4 rounded-xl border border-[#5c4b12] bg-[#1a1710] px-3.5 py-2.5 text-xs leading-relaxed text-[#e6d9a9] sm:px-4 sm:py-3 sm:text-sm">
-          Unser Recruiting-Team kontaktiert geeignete Bewerber über Telegram.
-          Bitte verwenden Sie eine Telefonnummer, die mit Ihrem Telegram-Konto
-          verbunden ist.
+          ကျွန်ုပ်တို့၏ HR အဖွဲ့မှ ကိုက်ညီသော လျှောက်ထားသူများကို Telegram မှတစ်ဆင့် ဆက်သွယ်ပေးမည် ဖြစ်ပါသည်။ ထို့ကြောင့် သင့် Telegram အကောင့်နှင့် ချိတ်ဆက်ထားသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပေးပါ။
         </div>
 
         <label className="block text-sm font-semibold text-[#e8e8e8]">
-          * Name
+          * အမည် (Name)
         </label>
         <input
           type="text"
-          placeholder="Geben Sie Ihren Namen ein"
+          placeholder="သင့်အမည်အပြည့်အစုံကို ထည့်သွင်းပါ"
           value={name}
           disabled={submitted}
           onChange={(e) => setName(e.target.value)}
@@ -307,7 +302,7 @@ export default function ApplicationForm() {
         />
 
         <label className="mt-4 block text-sm font-semibold text-[#e8e8e8]">
-          * Telegram-Telefonnummer
+          * Telegram ဖုန်းနံပါတ်
         </label>
 
         <div className="mt-1.5 grid grid-cols-[0.95fr_1.05fr] gap-2 sm:grid-cols-10 sm:gap-3">
@@ -332,7 +327,7 @@ export default function ApplicationForm() {
           <input
             type="tel"
             inputMode="numeric"
-            placeholder="Telefonnummer eingeben"
+            placeholder="09xxxxxxxxx"
             value={phone}
             disabled={submitted}
             onChange={(e) => setPhone(e.target.value)}
@@ -341,12 +336,12 @@ export default function ApplicationForm() {
         </div>
 
         <p className="mt-1.5 text-[11px] text-[#8f959e] sm:text-xs">
-          Diese Nummer wird für Telegram verwendet:&nbsp;
+          Telegram အတွက် အသုံးပြုမည့် ဖုန်းနံပါတ်:&nbsp;
           <strong className="text-[#c9cdd2]">{phoneE164 || "—"}</strong>
         </p>
 
         <label className="mt-4 block text-sm font-semibold text-[#e8e8e8]">
-          * Geschlecht
+          * ကျား / မ (Gender)
         </label>
 
         <div className="mt-2 flex flex-wrap items-center gap-5 text-sm text-[#d7d9dc]">
@@ -359,7 +354,7 @@ export default function ApplicationForm() {
               onChange={() => setGender("male")}
               className="accent-[#f0b90b]"
             />
-            <span>Männlich</span>
+            <span>ကျား (Male)</span>
           </label>
 
           <label className="inline-flex items-center gap-2">
@@ -371,19 +366,19 @@ export default function ApplicationForm() {
               onChange={() => setGender("female")}
               className="accent-[#f0b90b]"
             />
-            <span>Weiblich</span>
+            <span>မ (Female)</span>
           </label>
         </div>
 
         <label className="mt-4 block text-sm font-semibold text-[#e8e8e8]">
-          * Alter
+          * အသက် (Age)
         </label>
 
         <input
           type="number"
           min={23}
           max={99}
-          placeholder="Geben Sie Ihr Alter ein"
+          placeholder="သင့်အသက်ကို ထည့်သွင်းပါ (ဥပမာ - 25)"
           value={age}
           disabled={submitted}
           onChange={(e) => setAge(e.target.value)}
@@ -397,7 +392,7 @@ export default function ApplicationForm() {
               disabled={saving}
               className="btn-primary min-w-[220px] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {saving ? "Wird gespeichert…" : "Bewerbung absenden"}
+              {saving ? "ပေးပို့နေပါသည်…" : "လျှောက်လွှာ ပေးပို့မည်"}
             </button>
           </div>
         )}
@@ -417,13 +412,10 @@ export default function ApplicationForm() {
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand)]" />
               <div>
                 <h3 className="m-0 text-base font-semibold text-white">
-                  Bewerbung erfolgreich übermittelt
+                  လျှောက်လွှာ ပေးပို့ခြင်း အောင်မြင်ပါသည်
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#b8bdc5]">
-                  Ihre Angaben wurden gespeichert. Um Ihre Bewerbung
-                  fortzusetzen, öffnen Sie Telegram über die Schaltfläche unten.
-                  Bitte stellen Sie sicher, dass Telegram auf Ihrem Gerät
-                  installiert ist.
+                  သင့်အချက်အလက်များကို လက်ခံရရှိပြီး ဖြစ်ပါသည်။ အလုပ်လျှောက်ထားမှုကို ဆက်လက်လုပ်ဆောင်ရန် အောက်ပါခလုတ်ကို နှိပ်ပြီး Telegram သို့ ဝင်ရောက်ပါ။ သင့်ဖုန်းတွင် Telegram App ထည့်သွင်းထားရန် လိုအပ်ပါသည်။
                 </p>
               </div>
             </div>
@@ -435,13 +427,12 @@ export default function ApplicationForm() {
                 className="btn-primary min-w-[250px] gap-2"
               >
                 <Send className="h-4 w-4" />
-                Jetzt über Telegram bewerben
+                Telegram မှတစ်ဆင့် ဆက်လက်လျှောက်ထားမည်
               </button>
             </div>
 
             <p className="mt-3 text-center text-xs text-[#8f959e]">
-              Telegram wird erst geöffnet, nachdem Sie diese Schaltfläche
-              auswählen.
+              အထက်ပါ ခလုတ်ကို နှိပ်မှသာ Telegram ပွင့်လာမည် ဖြစ်ပါသည်။
             </p>
           </div>
         )}
