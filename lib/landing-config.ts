@@ -4,7 +4,7 @@ export const HOME_PIXEL_ID =
 export const LANDING_PAGES = {
   De002: { slug: "De002", pixelId: "1145438844674496" },
   De003: { slug: "De003", pixelId: "1115162561371096" },
-  De004: { slug: "De004", pixelId: "2054700951850488" },
+  De004: { slug: "QlDd0YQ1", pixelId: "2649613418777717" },
 } as const;
 
 export type LandingSlug = keyof typeof LANDING_PAGES;
