@@ -32,22 +32,36 @@ const categories = [
 
 export default function Page() {
   return (
-    <div className="min-h-screen w-full bg-[var(--page)] text-[var(--text)]">
-      <div className="border-b border-[#30290d] bg-[#17140b] px-3 py-1.5 text-center text-[11px] leading-snug text-[#e6d9a9] sm:text-xs">
-        <span className="font-semibold text-[var(--brand)]">အသစ်:</span>{" "}
+    <div className="relative min-h-screen w-full overflow-x-hidden text-[var(--text)]">
+      {/* Ambient floating light orbs behind the frosted glass */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed -left-24 top-20 -z-10 h-72 w-72 animate-pulse rounded-full bg-sky-500/20 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none fixed -right-24 top-1/3 -z-10 h-80 w-80 animate-pulse rounded-full bg-blue-600/20 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none fixed bottom-10 left-1/3 -z-10 h-72 w-72 animate-pulse rounded-full bg-cyan-400/15 blur-3xl"
+      />
+
+      <div className="border-b border-sky-300/15 bg-sky-950/50 px-3 py-1.5 text-center text-[11px] leading-snug text-sky-100 backdrop-blur-md sm:text-xs">
+        <span className="font-semibold text-sky-400">အသစ်:</span>{" "}
         အချိန်ညှိနှိုင်း လုပ်ကိုင်နိုင်သော Online အလုပ်အကိုင်များ – လျှောက်လွှာကြေး လုံးဝပေးရန်မလိုပါ။
       </div>
 
-      <header className="sticky top-0 z-30 border-b border-[#252a30] bg-[#0b0e11]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-sky-300/15 bg-[#060d20]/70 backdrop-blur-2xl">
         <div className="container-page flex h-14 items-center justify-between gap-3 sm:h-16">
           <div className="flex items-center gap-2.5">
-            <div className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--brand)] font-black text-[#111] shadow-lg shadow-yellow-500/10 sm:h-9 sm:w-9 sm:rounded-xl">
+            <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#38bdf8] to-[#0a84ff] font-black text-white shadow-lg shadow-sky-500/30 sm:h-9 sm:w-9 sm:rounded-xl">
               HP
             </div>
             <span className="font-semibold tracking-tight text-white">HirePro</span>
           </div>
 
-          <nav className="hidden items-center gap-6 text-sm text-[#9da3ab] md:flex">
+          <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
             <a href="#how" className="nav-link">
               လုပ်ငန်းစဉ်
             </a>
@@ -69,22 +83,22 @@ export default function Page() {
       </header>
 
       <main>
-        <section className="border-b border-[#20252b] bg-[radial-gradient(circle_at_top_right,_rgba(240,185,11,0.10),_transparent_38%)]">
+        <section className="border-b border-sky-300/10 bg-[radial-gradient(circle_at_top_right,_rgba(56,189,248,0.16),_transparent_42%)]">
           <div className="mx-auto max-w-4xl px-4 py-5 sm:px-6 sm:py-7 md:py-8">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#50420e] bg-[#17140b] px-2.5 py-1 text-[11px] font-medium text-[#e6d9a9] sm:text-xs">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3 py-1 text-[11px] font-medium text-sky-200 backdrop-blur-md sm:text-xs">
               <span aria-hidden>🇲🇲</span>
               Myanmar
             </div>
 
             <h1 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
-              ယခုပဲ <span className="text-[var(--brand)]">စတင်လိုက်ပါ</span>
+              ယခုပဲ <span className="bg-gradient-to-r from-sky-300 to-blue-500 bg-clip-text text-transparent">စတင်လိုက်ပါ</span>
             </h1>
 
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#b9bec6] sm:mt-3 sm:text-base md:text-lg">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-3 sm:text-base md:text-lg">
               နေရာမရွေး အချိန်ညှိနှိုင်းပြီး လွတ်လပ်စွာ လုပ်ကိုင်နိုင်ပါပြီ။ သင့်နေ့စဉ်အချိန်ဇယားနှင့် ကိုက်ညီမည့် Online အလုပ်အကိုင်အခွင့်အလမ်းများကို ယခုပဲ ရှာဖွေလိုက်ပါ။
             </p>
 
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#aab0b8] sm:mt-4 sm:text-sm">
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-300 sm:mt-4 sm:text-sm">
               <HeroPoint text="လျှောက်လွှာကြေး လုံးဝ (လုံးဝ) မရှိပါ" />
               <HeroPoint text="လျှောက်ထားမှု လုပ်ငန်းစဉ် ရိုးရှင်းလွယ်ကူခြင်း" />
               <HeroPoint text="အချိန်ညှိနှိုင်း လုပ်ကိုင်နိုင်ခြင်း" />
@@ -96,7 +110,7 @@ export default function Page() {
           <ApplicationForm />
         </section>
 
-        <section id="how" className="section-compact border-t border-[#1d2228]">
+        <section id="how" className="section-compact border-t border-sky-300/10">
           <div className="container-page">
             <SectionHeading
               eyebrow="လုပ်ငန်းကဏ္ဍများ"
@@ -108,12 +122,12 @@ export default function Page() {
               {categories.map((category) => (
                 <div
                   key={category.name}
-                  className="card-like flex items-center gap-2.5 px-3 py-3.5 transition hover:-translate-y-0.5 hover:border-[#5b4b11]"
+                  className="card-like flex items-center gap-2.5 px-3 py-3.5 transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-sky-900/30"
                 >
-                  <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#201c0c] text-[var(--brand)]">
+                  <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-sky-400/20 bg-sky-500/15 text-sky-400">
                     {category.icon}
                   </div>
-                  <span className="text-sm font-medium text-[#e6e8ea]">
+                  <span className="text-sm font-medium text-slate-100">
                     {category.name}
                   </span>
                 </div>
@@ -122,7 +136,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="jobs" className="section-compact bg-[var(--surface-soft)]">
+        <section id="jobs" className="section-compact bg-[var(--surface-soft)] backdrop-blur-sm">
           <div className="container-page">
             <SectionHeading
               eyebrow="အလုပ်အကိုင် အမျိုးအစားများ"
@@ -132,14 +146,14 @@ export default function Page() {
 
             <div className="mt-5 grid gap-4 lg:grid-cols-3">
               <Card title="အချိန်ပိုင်း (Part-Time)">
-                <ul className="space-y-2.5 text-sm leading-relaxed text-[#b6bbc3]">
+                <ul className="space-y-2.5 text-sm leading-relaxed text-slate-300">
                   <li>
                     လုပ်ငန်းအမျိုးအစားနှင့် အလုပ်ပမာဏအပေါ် မူတည်၍ တစ်ရက်လျှင်{" "}
-                    <strong>35,000 MMK - 90,000 MMK</strong> ခန့် ရရှိနိုင်ပါသည်
+                    <strong className="text-white">35,000 MMK - 90,000 MMK</strong> ခန့် ရရှိနိုင်ပါသည်
                   </li>
                   <li>
                     အချိန်ပိုင်းလုပ်ကိုင်သူများသည် တစ်လလျှင်{" "}
-                    <strong>750,000 - 1,200,000 MMK</strong> ခန့် ဝင်ငွေရရှိနိုင်ပါသည်
+                    <strong className="text-white">750,000 - 1,200,000 MMK</strong> ခန့် ဝင်ငွေရရှိနိုင်ပါသည်
                   </li>
                   <li>ရရှိနိုင်သော Task များအပေါ် မူတည်၍ အလုပ်ချိန်ကို ညှိနှိုင်းနိုင်ခြင်း</li>
                   <li>Smartphone ဖြင့် Online မှတစ်ဆင့် အလွယ်တကူ လုပ်ဆောင်နိုင်ခြင်း</li>
@@ -149,14 +163,14 @@ export default function Page() {
               </Card>
 
               <Card title="အချိန်ပြည့် (Full-Time)">
-                <ul className="space-y-2.5 text-sm leading-relaxed text-[#b6bbc3]">
+                <ul className="space-y-2.5 text-sm leading-relaxed text-slate-300">
                   <li>
                     အချိန်ပြည့်လုပ်ကိုင်သူများသည် တစ်လလျှင်{" "}
-                    <strong>1,560,000 MMK - 1,800,000 MMK</strong> ခန့် ဝင်ငွေရရှိနိုင်ပါသည်
+                    <strong className="text-white">1,560,000 MMK - 1,800,000 MMK</strong> ခန့် ဝင်ငွေရရှိနိုင်ပါသည်
                   </li>
                   <li>
                     လုပ်ငန်းအမျိုးအစားနှင့် အလုပ်ပမာဏအပေါ် မူတည်၍ တစ်ရက်လျှင်{" "}
-                    <strong>53,000 MMK</strong> အထိ ရရှိနိုင်ပါသည်
+                    <strong className="text-white">53,000 MMK</strong> အထိ ရရှိနိုင်ပါသည်
                   </li>
                   <li>လုပ်ငန်းအပေါ် မူတည်၍ အလုပ်ချိန်ကို စနစ်တကျ ညှိနှိုင်းနိုင်ခြင်း</li>
                   <li>Online Task များကို Smartphone ဖြင့် လုပ်ဆောင်နိုင်ခြင်း</li>
@@ -166,15 +180,15 @@ export default function Page() {
               </Card>
 
               <Card title="ထပ်ဆောင်း အကျိုးခံစားခွင့်များ">
-                <ul className="space-y-3 text-sm leading-relaxed text-[#b6bbc3]">
+                <ul className="space-y-3 text-sm leading-relaxed text-slate-300">
                   <li>
-                    <strong>လွတ်လပ်စွာ ရွေးချယ်နိုင်မှု:</strong> မိမိ၏ အားလပ်ချိန်နှင့် ကိုက်ညီသော Task များကို စိတ်ကြိုက်ရွေးချယ် လုပ်ကိုင်နိုင်ပါသည်။
+                    <strong className="text-white">လွတ်လပ်စွာ ရွေးချယ်နိုင်မှု:</strong> မိမိ၏ အားလပ်ချိန်နှင့် ကိုက်ညီသော Task များကို စိတ်ကြိုက်ရွေးချယ် လုပ်ကိုင်နိုင်ပါသည်။
                   </li>
                   <li>
-                    <strong>ရေရှည်အခွင့်အလမ်းများ:</strong> ပုံမှန်ပါဝင်လုပ်ဆောင်ခြင်းဖြင့် ပိုမိုကောင်းမွန်သော Task အသစ်များကို ဆက်လက်ရရှိနိုင်ပါသည်။
+                    <strong className="text-white">ရေရှည်အခွင့်အလမ်းများ:</strong> ပုံမှန်ပါဝင်လုပ်ဆောင်ခြင်းဖြင့် ပိုမိုကောင်းမွန်သော Task အသစ်များကို ဆက်လက်ရရှိနိုင်ပါသည်။
                   </li>
                   <li>
-                    <strong>အထူးအစီအစဉ်များ:</strong> အရည်အချင်းနှင့် အချိန်ပေးနိုင်မှုအပေါ် မူတည်၍ အထူးပရိုဂရမ်များနှင့် အခွင့်အလမ်းများ ရရှိနိုင်ပါသည်။
+                    <strong className="text-white">အထူးအစီအစဉ်များ:</strong> အရည်အချင်းနှင့် အချိန်ပေးနိုင်မှုအပေါ် မူတည်၍ အထူးပရိုဂရမ်များနှင့် အခွင့်အလမ်းများ ရရှိနိုင်ပါသည်။
                   </li>
                 </ul>
               </Card>
@@ -184,14 +198,14 @@ export default function Page() {
 
         <section className="section-compact">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            <div className="overflow-hidden rounded-2xl border border-[#5b4b11] bg-gradient-to-br from-[#19160c] via-[#111418] to-[#0d1014] p-6 shadow-2xl shadow-black/20 sm:p-7">
-              <p className="text-sm font-semibold text-[var(--brand)]">
+            <div className="overflow-hidden rounded-2xl border border-sky-400/25 bg-gradient-to-br from-sky-900/40 via-[#0d1c3d]/60 to-[#071126]/70 p-6 shadow-2xl shadow-sky-950/50 backdrop-blur-xl sm:p-7">
+              <p className="text-sm font-semibold text-sky-400">
                 သင့်အတွက် အသင့်တော်ဆုံး အလုပ်အကိုင်ကို ရှာဖွေပါ
               </p>
               <h3 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
                 အိမ်မှနေ၍ အလုပ်လုပ်ကိုင်ခြင်း (Work From Home)
               </h3>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#aeb4bc] sm:text-base">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
                 အချိန်ညှိနှိုင်း လုပ်ကိုင်နိုင်သော အခွင့်အလမ်းများကို အသုံးချပြီး မိမိအချိန်ကို စနစ်တကျ စီမံခန့်ခွဲကာ Online မှတစ်ဆင့် ဝင်ငွေရှာဖွေလိုက်ပါ။
               </p>
 
@@ -205,7 +219,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="req" className="section-compact border-y border-[#1d2228] bg-[var(--surface-soft)]">
+        <section id="req" className="section-compact border-y border-sky-300/10 bg-[var(--surface-soft)] backdrop-blur-sm">
           <div className="container-page">
             <SectionHeading
               eyebrow="လိုအပ်ချက်များ"
@@ -258,11 +272,11 @@ export default function Page() {
               },
             ].map((feature) => (
               <div key={feature.title} className="card-like p-5">
-                <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[#201c0c] text-[var(--brand)]">
+                <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl border border-sky-400/20 bg-sky-500/15 text-sky-400">
                   {feature.icon}
                 </div>
                 <p className="font-semibold text-white">{feature.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#aeb4bc]">
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   {feature.desc}
                 </p>
               </div>
@@ -272,13 +286,13 @@ export default function Page() {
 
         <FAQSection />
 
-        <section className="border-t border-[#30290d] bg-[#17140b] py-9 sm:py-10">
+        <section className="border-t border-sky-300/15 bg-sky-950/40 py-9 backdrop-blur-xl sm:py-10">
           <div className="container-page flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
             <div>
               <h3 className="m-0 text-2xl font-semibold text-white">
                 ယခုပဲ လျှောက်ထားရန် အဆင်သင့်ဖြစ်ပြီလား?
               </h3>
-              <p className="mt-2 max-w-2xl text-sm text-[#b6bbc3]">
+              <p className="mt-2 max-w-2xl text-sm text-slate-300">
                 အထက်ပါ လျှောက်လွှာပုံစံကို ဖြည့်သွင်းပါ။ အချက်အလက်များ ပေးပို့ပြီးပါက Telegram မှတစ်ဆင့် တိုက်ရိုက်ဆက်လက် ဆက်သွယ်လျှောက်ထားနိုင်ပါသည်။
               </p>
             </div>
@@ -290,13 +304,13 @@ export default function Page() {
         </section>
       </main>
 
-      <footer className="border-t border-[#22272d] bg-[#090b0e] py-8">
-        <div className="container-page grid gap-7 text-sm text-[#8f959e] sm:grid-cols-2 lg:grid-cols-4">
+      <footer className="border-t border-sky-300/10 bg-[#030712]/85 py-8 backdrop-blur-xl">
+        <div className="container-page grid gap-7 text-sm text-slate-400 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[var(--brand)] font-black text-[#111]">
+            <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-[#38bdf8] to-[#0a84ff] font-black text-white">
               HP
             </div>
-            <p className="text-sm leading-relaxed text-[#8f959e]">
+            <p className="text-sm leading-relaxed text-slate-400">
               HirePro သည် နေရာမရွေး အချိန်ညှိနှိုင်း လုပ်ကိုင်နိုင်သော Online အလုပ်အကိုင် အခွင့်အလမ်းများကို ချိတ်ဆက်ရှာဖွေပေးနေပါသည်။
             </p>
           </div>
@@ -309,7 +323,7 @@ export default function Page() {
           />
         </div>
 
-        <div className="mt-6 text-center text-xs text-[#666d76]">
+        <div className="mt-6 text-center text-xs text-slate-500">
           © {new Date().getFullYear()} HirePro, Inc. မူပိုင်ခွင့်အားလုံး လက်ဝယ်ရှိသည်။
         </div>
       </footer>
@@ -320,7 +334,7 @@ export default function Page() {
 function HeroPoint({ text }: { text: string }) {
   return (
     <span className="inline-flex items-center gap-2">
-      <CheckCircle className="h-4 w-4 text-[var(--brand)]" />
+      <CheckCircle className="h-4 w-4 text-sky-400" />
       {text}
     </span>
   );
@@ -337,11 +351,11 @@ function SectionHeading({
 }) {
   return (
     <div className="max-w-3xl">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--brand)]">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">
         {eyebrow}
       </p>
       <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">{title}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-[#9da3ab] sm:text-base">
+      <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
         {description}
       </p>
     </div>
@@ -357,7 +371,7 @@ function Card({
 }) {
   return (
     <div className="card-like p-5">
-      <p className="mb-3 text-base font-bold text-[var(--brand)]">{title}</p>
+      <p className="mb-3 text-base font-bold text-sky-400">{title}</p>
       {children}
     </div>
   );
@@ -365,9 +379,9 @@ function Card({
 
 function Stat({ number, label }: { number: string; label: string }) {
   return (
-    <div className="rounded-xl border border-[#2b3036] bg-[#0b0e11]/80 p-3">
+    <div className="rounded-xl border border-sky-300/15 bg-white/5 p-3 backdrop-blur-md">
       <div className="text-xl font-semibold text-white sm:text-2xl">{number}</div>
-      <div className="mt-1 text-[10px] tracking-widest text-[#8f959e]">
+      <div className="mt-1 text-[10px] tracking-widest text-slate-300">
         {label}
       </div>
     </div>
@@ -377,10 +391,10 @@ function Stat({ number, label }: { number: string; label: string }) {
 function Req({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
     <div className="card-like flex items-center gap-3 p-4">
-      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#201c0c] text-[var(--brand)]">
+      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-sky-400/20 bg-sky-500/15 text-sky-400">
         {icon}
       </div>
-      <p className="text-sm leading-snug text-[#d1d4d8]">{text}</p>
+      <p className="text-sm leading-snug text-slate-200">{text}</p>
     </div>
   );
 }
@@ -388,7 +402,7 @@ function Req({ icon, text }: { icon: React.ReactNode; text: string }) {
 function Column({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <p className="mb-2 font-semibold text-[#e5e7e9]">{title}</p>
+      <p className="mb-2 font-semibold text-slate-100">{title}</p>
       <ul className="space-y-1.5">
         {items.map((item) => (
           <li key={item}>
@@ -427,7 +441,7 @@ function FAQSection() {
   ];
 
   return (
-    <section id="faq" className="section-compact border-t border-[#1d2228] bg-[var(--surface-soft)]">
+    <section id="faq" className="section-compact border-t border-sky-300/10 bg-[var(--surface-soft)] backdrop-blur-sm">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="FAQ"
@@ -450,8 +464,8 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border bg-[var(--surface)] transition ${
-        open ? "border-[#6a5711]" : "border-[#30363d]"
+      className={`overflow-hidden rounded-xl border bg-[var(--surface)] backdrop-blur-xl transition ${
+        open ? "border-sky-400/45" : "border-sky-300/15"
       }`}
     >
       <button
@@ -460,16 +474,16 @@ function FAQItem({ q, a }: { q: string; a: string }) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
       >
-        <span className="font-semibold text-[#eef0f2]">{q}</span>
+        <span className="font-semibold text-slate-100">{q}</span>
         <ChevronDown
-          className={`h-5 w-5 shrink-0 text-[var(--brand)] transition-transform ${
+          className={`h-5 w-5 shrink-0 text-sky-400 transition-transform ${
             open ? "rotate-180" : ""
           }`}
         />
       </button>
 
       {open && (
-        <div className="border-t border-[#2a3036] px-4 pb-4 pt-3 text-sm leading-relaxed text-[#aeb4bc]">
+        <div className="border-t border-sky-300/10 px-4 pb-4 pt-3 text-sm leading-relaxed text-slate-300">
           {a}
         </div>
       )}

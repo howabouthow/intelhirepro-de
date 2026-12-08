@@ -4,13 +4,13 @@
 @tailwind utilities;
 
 :root {
-  --brand: #f0b90b;
-  --brand-hover: #f8d33a;
-  --brand-ring: rgba(240, 185, 11, 0.18);
-  --page: #0b0e11;
-  --surface: #151a21;
-  --surface-soft: #101419;
-  --text: #f5f5f5;
+  --brand: #0a84ff;
+  --brand-hover: #38bdf8;
+  --brand-ring: rgba(10, 132, 255, 0.28);
+  --page: #050a18;
+  --surface: rgba(15, 28, 56, 0.52);
+  --surface-soft: rgba(10, 20, 42, 0.35);
+  --text: #f8fafc;
 }
 
 @layer base {
@@ -20,6 +20,14 @@
 
   body {
     @apply bg-[var(--page)] text-[var(--text)] antialiased;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.22), transparent 42%),
+      radial-gradient(circle at 85% 30%, rgba(37, 99, 235, 0.24), transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.16), transparent 50%),
+      linear-gradient(180deg, #040814 0%, #081229 50%, #050b1c 100%);
+    background-attachment: fixed;
+    background-size: 140% 140%;
+    animation: auroraShift 16s ease-in-out infinite alternate;
   }
 
   h1,
@@ -45,8 +53,20 @@
   }
 
   ::selection {
-    background: #f0b90b;
-    color: #111;
+    background: #0a84ff;
+    color: #ffffff;
+  }
+}
+
+@keyframes auroraShift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 20% 100%;
   }
 }
 
@@ -60,28 +80,28 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3
-           font-semibold text-[#111] shadow-lg shadow-yellow-500/10 transition
-           hover:bg-[var(--brand-hover)] hover:no-underline focus:outline-none
+    @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#0a84ff] to-[#2563eb] px-5 py-3
+           font-semibold text-white shadow-lg shadow-sky-500/25 transition
+           hover:from-[#38bdf8] hover:to-[#0a84ff] hover:no-underline focus:outline-none
            focus:ring-4 focus:ring-[var(--brand-ring)];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-xl border border-[#3a4148]
-           bg-[#12161b] px-5 py-3 font-medium text-[#d8dadd] transition
-           hover:border-[#5b4b11] hover:bg-[#181d22] focus:outline-none
+    @apply inline-flex items-center justify-center rounded-xl border border-sky-300/20
+           bg-white/5 px-5 py-3 font-medium text-slate-100 backdrop-blur-md transition
+           hover:border-sky-400/40 hover:bg-white/10 focus:outline-none
            focus:ring-4 focus:ring-[var(--brand-ring)];
   }
 
   .card-like {
-    @apply rounded-2xl border border-[#30363d] bg-[var(--surface)] shadow-xl shadow-black/10;
+    @apply rounded-2xl border border-sky-300/15 bg-[var(--surface)] shadow-xl shadow-black/30 backdrop-blur-xl;
   }
 
   .nav-link {
-    @apply text-[#9da3ab] hover:text-[var(--brand)] hover:no-underline;
+    @apply text-slate-300 hover:text-sky-400 hover:no-underline;
   }
 
   .footer-link {
-    @apply text-[#8f959e] hover:text-[var(--brand)] hover:no-underline;
+    @apply text-slate-400 hover:text-sky-400 hover:no-underline;
   }
 }

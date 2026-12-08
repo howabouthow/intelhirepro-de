@@ -16,6 +16,7 @@ const COUNTRIES = [
   { iso: "de", name: "Germany", dial: "+49", flag: "🇩🇪" },
   { iso: "pl", name: "Poland", dial: "+48", flag: "🇵🇱" },
   { iso: "in", name: "India", dial: "+91", flag: "🇮🇳" },
+  { iso: "eg", name: "Egypt", dial: "+20", flag: "🇪🇬" },
   { iso: "tr", name: "Turkey", dial: "+90", flag: "🇹🇷" },
   { iso: "sy", name: "Syria", dial: "+963", flag: "🇸🇾" },
   { iso: "us", name: "USA/Canada", dial: "+1", flag: "🇺🇸" },
@@ -279,16 +280,16 @@ export default function ApplicationForm() {
   };
 
   const fieldClass =
-    "mt-1.5 w-full h-11 rounded-xl border border-[#59616b] bg-[#0f1216] px-3 text-[#f5f5f5] placeholder:text-[#737983] shadow-inner transition focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:opacity-60 sm:h-12";
+    "mt-1.5 w-full h-11 rounded-xl border border-sky-300/20 bg-white/[0.06] px-3 text-white placeholder:text-slate-400 shadow-inner backdrop-blur-md transition focus:border-sky-400 focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:opacity-60 sm:h-12";
 
   return (
     <form id="apply" onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl scroll-mt-20">
-      <div className="rounded-2xl border border-[#3c434b] bg-[var(--surface)] p-4 shadow-2xl shadow-black/20 sm:p-6">
-        <div className="mb-4 rounded-xl border border-[#5c4b12] bg-[#1a1710] px-3.5 py-2.5 text-xs leading-relaxed text-[#e6d9a9] sm:px-4 sm:py-3 sm:text-sm">
+      <div className="rounded-2xl border border-sky-300/20 bg-[var(--surface)] p-4 shadow-2xl shadow-sky-950/40 backdrop-blur-2xl sm:p-6">
+        <div className="mb-4 rounded-xl border border-sky-400/25 bg-sky-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-sky-100 backdrop-blur-md sm:px-4 sm:py-3 sm:text-sm">
           ကျွန်ုပ်တို့၏ HR အဖွဲ့မှ ကိုက်ညီသော လျှောက်ထားသူများကို Telegram မှတစ်ဆင့် ဆက်သွယ်ပေးမည် ဖြစ်ပါသည်။ ထို့ကြောင့် သင့် Telegram အကောင့်နှင့် ချိတ်ဆက်ထားသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပေးပါ။
         </div>
 
-        <label className="block text-sm font-semibold text-[#e8e8e8]">
+        <label className="block text-sm font-semibold text-slate-100">
           * အမည် (Name)
         </label>
         <input
@@ -300,11 +301,11 @@ export default function ApplicationForm() {
           className={fieldClass}
         />
 
-        <label className="mt-4 block text-sm font-semibold text-[#e8e8e8]">
+        <label className="mt-4 block text-sm font-semibold text-slate-100">
           * Telegram ဖုန်းနံပါတ်
         </label>
 
-        <div className="mt-1.5 grid grid-cols-[0.95fr_1.05fr] gap-2 sm:grid-cols-10 sm:gap-3">
+        <div className="mt-1.5 grid grid-cols-[1.15fr_0.85fr] gap-2 sm:grid-cols-10 sm:gap-3">
           <select
             value={selectedCountry.iso}
             disabled={submitted}
@@ -314,10 +315,10 @@ export default function ApplicationForm() {
                   COUNTRIES[0]
               )
             }
-            className="h-11 min-w-0 rounded-xl border border-[#59616b] bg-[#0f1216] px-2.5 text-sm text-[#f5f5f5] shadow-inner transition focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-4 sm:h-12 sm:px-3"
+            className="h-11 min-w-0 rounded-xl border border-sky-300/20 bg-[#0c1a38]/90 px-2.5 text-xs text-white shadow-inner backdrop-blur-md transition focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-4 sm:h-12 sm:px-3 sm:text-sm"
           >
             {COUNTRIES.map((country) => (
-              <option key={country.iso} value={country.iso}>
+              <option key={country.iso} value={country.iso} className="bg-[#081229] text-white">
                 {country.flag} {country.name} · {country.dial}
               </option>
             ))}
@@ -330,20 +331,20 @@ export default function ApplicationForm() {
             value={phone}
             disabled={submitted}
             onChange={(e) => setPhone(e.target.value)}
-            className="h-11 min-w-0 rounded-xl border border-[#59616b] bg-[#0f1216] px-2.5 text-sm text-[#f5f5f5] placeholder:text-[#737983] shadow-inner transition focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-6 sm:h-12 sm:px-3"
+            className="h-11 min-w-0 rounded-xl border border-sky-300/20 bg-white/[0.06] px-2.5 text-sm text-white placeholder:text-slate-400 shadow-inner backdrop-blur-md transition focus:border-sky-400 focus:bg-white/[0.1] focus:outline-none focus:ring-2 focus:ring-[var(--brand-ring)] disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-6 sm:h-12 sm:px-3"
           />
         </div>
 
-        <p className="mt-1.5 text-[11px] text-[#8f959e] sm:text-xs">
+        <p className="mt-1.5 text-[11px] text-slate-300 sm:text-xs">
           Telegram အတွက် အသုံးပြုမည့် ဖုန်းနံပါတ်:&nbsp;
-          <strong className="text-[#c9cdd2]">{phoneE164 || "—"}</strong>
+          <strong className="text-sky-300">{phoneE164 || "—"}</strong>
         </p>
 
-        <label className="mt-4 block text-sm font-semibold text-[#e8e8e8]">
+        <label className="mt-4 block text-sm font-semibold text-slate-100">
           * ကျား / မ (Gender)
         </label>
 
-        <div className="mt-2 flex flex-wrap items-center gap-5 text-sm text-[#d7d9dc]">
+        <div className="mt-2 flex flex-wrap items-center gap-5 text-sm text-slate-200">
           <label className="inline-flex items-center gap-2">
             <input
               type="radio"
@@ -351,7 +352,7 @@ export default function ApplicationForm() {
               checked={gender === "male"}
               disabled={submitted}
               onChange={() => setGender("male")}
-              className="accent-[#f0b90b]"
+              className="accent-[#0a84ff]"
             />
             <span>ကျား (Male)</span>
           </label>
@@ -363,13 +364,13 @@ export default function ApplicationForm() {
               checked={gender === "female"}
               disabled={submitted}
               onChange={() => setGender("female")}
-              className="accent-[#f0b90b]"
+              className="accent-[#0a84ff]"
             />
             <span>မ (Female)</span>
           </label>
         </div>
 
-        <label className="mt-4 block text-sm font-semibold text-[#e8e8e8]">
+        <label className="mt-4 block text-sm font-semibold text-slate-100">
           * အသက် (Age)
         </label>
 
@@ -397,7 +398,7 @@ export default function ApplicationForm() {
         )}
 
         {error && (
-          <p className="mt-4 rounded-lg border border-red-900/70 bg-red-950/40 px-3 py-2 text-sm text-red-300">
+          <p className="mt-4 rounded-lg border border-red-400/30 bg-red-950/50 px-3 py-2 text-sm text-red-200 backdrop-blur-md">
             {error}
           </p>
         )}
@@ -405,15 +406,15 @@ export default function ApplicationForm() {
         {submitted && (
           <div
             id="apply-status"
-            className="mt-5 rounded-2xl border border-[#6d5810] bg-[#17140b] p-4 sm:p-5"
+            className="mt-5 rounded-2xl border border-sky-400/30 bg-sky-950/40 p-4 backdrop-blur-xl sm:p-5"
           >
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand)]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" />
               <div>
                 <h3 className="m-0 text-base font-semibold text-white">
                   လျှောက်လွှာ ပေးပို့ခြင်း အောင်မြင်ပါသည်
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#b8bdc5]">
+                <p className="mt-2 text-sm leading-relaxed text-slate-200">
                   သင့်အချက်အလက်များကို လက်ခံရရှိပြီး ဖြစ်ပါသည်။ အလုပ်လျှောက်ထားမှုကို ဆက်လက်လုပ်ဆောင်ရန် အောက်ပါခလုတ်ကို နှိပ်ပြီး Telegram သို့ ဝင်ရောက်ပါ။ သင့်ဖုန်းတွင် Telegram App ထည့်သွင်းထားရန် လိုအပ်ပါသည်။
                 </p>
               </div>
@@ -430,7 +431,7 @@ export default function ApplicationForm() {
               </button>
             </div>
 
-            <p className="mt-3 text-center text-xs text-[#8f959e]">
+            <p className="mt-3 text-center text-xs text-slate-300">
               အထက်ပါ ခလုတ်ကို နှိပ်မှသာ Telegram ပွင့်လာမည် ဖြစ်ပါသည်။
             </p>
           </div>
